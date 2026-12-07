@@ -43,6 +43,17 @@
       ' · <a href="#" data-act="reset-demo" style="color:inherit;font-weight:800">إعادة</a></span></div>';
   }
 
+  // بداية دورة التحصيل: لو العمارة بتحصّل من سبتمبر، الفترة الحالية نوفمبر-ديسمبر
+  // بتتطبق أول ما نعرف الإعداد، وبعد كل claim وبعد أي تحديث للبروفايل.
+  function applyCycleStart() {
+    var cs = API.profile && API.profile.cycle_start_month;
+    if (!cs) return false;
+    if (S._cycle === cs) return false;
+    S._cycle = cs;
+    S.ym = HC.currentPeriod(cs);
+    return true;
+  }
+
   var renderSeq = 0;
   async function render() {
     var mySeq = ++renderSeq;   // عشان لو اتنين render اشتغلوا مع بعض، الأخير هو اللي يكتب
@@ -56,6 +67,7 @@
       r = { name: 'me', id: null };
     }
     route = r;
+    if (applyCycleStart() && r.name !== 'audit') { /* الفترة اتظبطت على دورة العمارة */ }
 
     if (!API.role) {
       el.innerHTML = demoBanner() + SC.login();
@@ -521,6 +533,7 @@
         if (!r.ok) { UI.toast(r.message || 'الكود غلط', 3200); if (btn) btn.disabled = false; return; }
         UI.closeSheet();
         await API.reloadProfile();
+        applyCycleStart();
         UI.toast('أهلاً بيك — شقة ' + r.flat_no);
         go('me');
         return;
@@ -531,6 +544,7 @@
         if (!r2.ok) { UI.toast(r2.message || 'الكود غلط', 3200); if (btn) btn.disabled = false; return; }
         UI.closeSheet();
         await API.reloadProfile();
+        applyCycleStart();
         UI.toast('أهلاً يا أمين الصندوق');
         go('home');
         return;
@@ -694,6 +708,9 @@
     }
   }
 
+  // للتشخيص والاختبار: بنكشف الحالة الداخلية للفترة
+  try { root.HESAB = { S: S, applyCycleStart: applyCycleStart }; } catch (e) { }
+
   /* ---------------- التشغيل ---------------- */
   async function boot() {
     try {
@@ -703,11 +720,7 @@
       return;
     }
 
-    // بداية الدورة: لو العمارة بتحصّل من سبتمبر، الفترة الحالية هي سبتمبر-أكتوبر أو اللي بعدها
-    if (API.profile && API.profile.cycle_start_month) {
-      S.ym = HC.currentPeriod(API.profile.cycle_start_month);
-
-    }
+    applyCycleStart();
 
     if (!location.hash) location.hash = '#/' + homeRoute();
 

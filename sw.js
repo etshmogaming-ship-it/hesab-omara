@@ -2,7 +2,7 @@
    - بيفتح البرنامج من غير نت
    - بيستقبل إشعارات الموبايل
 */
-var CACHE = 'hesab-omara-v4';
+var CACHE = 'hesab-omara-v5';
 var ASSETS = [
   './',
   './index.html',
