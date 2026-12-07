@@ -114,14 +114,17 @@ b,strong{font-weight:800}
 .icon-btn svg{width:20px;height:20px}
 
 /* ---------- تنقّل الشهر ---------- */
-.monthnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}
+.monthnav{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 14px}
 .mnav-btn{
-  border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--ink);
-  border-radius:14px;min-width:44px;height:42px;font-size:18px;font-weight:800;cursor:pointer;
-  transition:transform .12s ease,background .15s ease;
+  border:0;background:transparent;color:var(--green);
+  border-radius:10px;min-width:0;height:auto;padding:8px 2px;
+  font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer;
+  transition:background .15s ease;
 }
-.mnav-btn:active{transform:scale(.95);background:#eef3f0}
-.monthnav .mlabel{font-size:16px;font-weight:800;letter-spacing:.2px}
+.mnav-btn[data-act="month-prev"]::before{content:"› ";font-weight:800}
+.mnav-btn[data-act="month-next"]::after{content:" ‹";font-weight:800}
+.mnav-btn:active{background:var(--green-soft)}
+.monthnav .mlabel{flex:1;text-align:center;font-size:15px;font-weight:800;letter-spacing:.2px;line-height:1.3}
 
 /* ---------- كروت ---------- */
 .card{
